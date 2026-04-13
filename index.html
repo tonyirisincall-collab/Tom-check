@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✨ My English Journey</title>
+<title>✨ For Tom — I Love & Trust You</title>
+<!-- Heart favicon (emoji via SVG data URI) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❤️%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* ── same CSS as in your snippet (no changes needed) ── */
+  /* ── ROOT TOKENS ── */
   :root {
     --rose:     #f06292;
     --rose-d:   #e91e8c;
@@ -23,7 +25,9 @@
     --radius:   20px;
     --shadow:   0 8px 32px rgba(240,98,146,0.13);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
   body {
     background: var(--bg);
     font-family: 'Nunito', sans-serif;
@@ -31,6 +35,8 @@
     min-height: 100vh;
     overflow-x: hidden;
   }
+
+  /* ── BACKGROUND BLOBS ── */
   body::before {
     content: '';
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -39,15 +45,19 @@
       radial-gradient(ellipse 50% 50% at 90% 20%,  rgba(206,147,216,0.10) 0%, transparent 70%),
       radial-gradient(ellipse 40% 40% at 50% 100%, rgba(128,203,196,0.08) 0%, transparent 70%);
   }
+
+  /* ── HEADER ── */
   .header {
     position: sticky; top: 0; z-index: 100;
     background: linear-gradient(135deg, #f06292 0%, #ce93d8 100%);
     padding: 16px 20px 12px;
     box-shadow: 0 4px 20px rgba(240,98,146,0.3);
   }
+
   .header-top {
     display: flex; align-items: center; justify-content: space-between;
   }
+
   .app-title {
     font-family: 'Playfair Display', serif;
     font-size: 22px; font-weight: 900;
@@ -55,7 +65,18 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.15);
     line-height: 1.1;
   }
+
   .app-title span { font-size: 18px; }
+
+  /* Personalized message inside header */
+  .personal-message {
+    font-size: 12px; font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .personal-message i { font-style: normal; margin: 0 4px; }
+
   .sync-dot {
     width: 10px; height: 10px; border-radius: 50%;
     background: var(--gold);
@@ -63,30 +84,38 @@
     animation: pulse-dot 2s infinite;
   }
   .sync-dot.syncing { background: #fff; }
+
   @keyframes pulse-dot {
     0%  { box-shadow: 0 0 0 0   rgba(255,202,40,0.6); }
     70% { box-shadow: 0 0 0 8px rgba(255,202,40,0); }
     100%{ box-shadow: 0 0 0 0   rgba(255,202,40,0); }
   }
+
+  /* ── PROGRESS BAR ── */
   .progress-wrap {
     margin-top: 12px;
   }
+
   .progress-label {
     display: flex; justify-content: space-between; align-items: center;
     color: rgba(255,255,255,0.9); font-size: 12px; font-weight: 700;
     margin-bottom: 6px;
   }
+
   .progress-track {
     height: 8px; border-radius: 100px;
     background: rgba(255,255,255,0.25);
     overflow: hidden;
   }
+
   .progress-fill {
     height: 100%; border-radius: 100px;
     background: linear-gradient(90deg, var(--gold), #ff8f00);
     transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
     width: 0%;
   }
+
+  /* ── STREAK BANNER ── */
   .streak-banner {
     margin: 12px 16px 0;
     background: linear-gradient(135deg, #fff9c4, #ffe0b2);
@@ -98,21 +127,28 @@
     animation: pop-in 0.4s cubic-bezier(0.34,1.56,0.64,1);
     display: none;
   }
+
   .streak-banner.show { display: flex; }
+
   @keyframes pop-in {
     from { transform: scale(0.8); opacity: 0; }
     to   { transform: scale(1);   opacity: 1; }
   }
+
+  /* ── MAIN CONTENT ── */
   .content {
     position: relative; z-index: 1;
     padding: 16px 16px 80px;
     max-width: 500px; margin: 0 auto;
   }
+
+  /* ── LOADING ── */
   .loading-state {
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     min-height: 60vh; gap: 16px;
   }
+
   .spinner {
     width: 50px; height: 50px;
     border: 4px solid var(--rose-l);
@@ -120,18 +156,26 @@
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
+
   @keyframes spin { to { transform: rotate(360deg); } }
+
   .loading-text {
     font-size: 15px; color: var(--muted); font-weight: 700;
     animation: blink 1.5s ease-in-out infinite;
   }
+
   @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* ── EMPTY STATE ── */
   .empty-state {
     text-align: center; padding: 60px 20px;
   }
+
   .empty-emoji { font-size: 64px; margin-bottom: 16px; display: block; }
   .empty-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--rose); margin-bottom: 8px; }
   .empty-sub { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  /* ── VIDEO CARD ── */
   .video-card {
     background: var(--card);
     border-radius: var(--radius);
@@ -142,24 +186,32 @@
     transition: border-color 0.3s, transform 0.2s;
     animation: slide-up 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
   }
+
   .video-card:active { transform: scale(0.99); }
+
   .video-card.completed {
     border-color: var(--mint);
     background: linear-gradient(135deg, #fff, #e0f7fa);
   }
+
   .video-card.locked {
     opacity: 0.55;
     filter: grayscale(0.3);
   }
+
   @keyframes slide-up {
     from { transform: translateY(30px); opacity: 0; }
     to   { transform: translateY(0);    opacity: 1; }
   }
+
+  /* stagger delay */
   .video-card:nth-child(1) { animation-delay: 0.05s; }
   .video-card:nth-child(2) { animation-delay: 0.10s; }
   .video-card:nth-child(3) { animation-delay: 0.15s; }
   .video-card:nth-child(4) { animation-delay: 0.20s; }
   .video-card:nth-child(5) { animation-delay: 0.25s; }
+
+  /* ── CARD HEADER ── */
   .card-header {
     padding: 16px 16px 12px;
     background: linear-gradient(135deg, var(--rose-l), #f8e1f4);
@@ -167,7 +219,9 @@
     cursor: pointer;
     user-select: none;
   }
+
   .video-card.locked .card-header { cursor: not-allowed; }
+
   .card-icon {
     width: 44px; height: 44px; flex-shrink: 0;
     border-radius: 12px;
@@ -176,47 +230,62 @@
     background: linear-gradient(135deg, var(--rose), var(--lilac));
     box-shadow: 0 4px 12px rgba(240,98,146,0.3);
   }
+
   .video-card.completed .card-icon {
     background: linear-gradient(135deg, var(--mint), #26a69a);
   }
+
   .video-card.locked .card-icon {
     background: var(--locked);
     box-shadow: none;
   }
+
   .card-info { flex: 1; min-width: 0; }
+
   .card-status {
     font-size: 10px; font-weight: 800; letter-spacing: 1px;
     text-transform: uppercase; margin-bottom: 3px;
     color: var(--rose);
   }
+
   .video-card.completed .card-status { color: #00897b; }
   .video-card.locked    .card-status { color: var(--muted); }
+
   .card-title {
     font-size: 15px; font-weight: 800; line-height: 1.3;
     color: var(--text);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+
   .card-progress-mini {
     margin-top: 6px;
     display: flex; align-items: center; gap: 6px;
   }
+
   .mini-dots { display: flex; gap: 3px; }
+
   .mini-dot {
     width: 7px; height: 7px; border-radius: 50%;
     background: var(--locked);
     transition: background 0.3s, transform 0.3s;
   }
+
   .mini-dot.done {
     background: var(--rose);
     transform: scale(1.2);
   }
+
   .video-card.completed .mini-dot.done { background: var(--mint); }
+
   .card-chevron {
     font-size: 18px; color: var(--muted);
     transition: transform 0.3s;
     align-self: center;
   }
+
   .card-chevron.open { transform: rotate(180deg); }
+
+  /* ── WATCH BUTTON ── */
   .watch-btn {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     margin: 0 16px 12px;
@@ -228,22 +297,30 @@
     box-shadow: 0 4px 16px rgba(240,98,146,0.35);
     transition: transform 0.15s, box-shadow 0.15s;
   }
+
   .watch-btn:active {
     transform: scale(0.97);
     box-shadow: 0 2px 8px rgba(240,98,146,0.25);
   }
+
+  /* ── TASKS SECTION ── */
   .tasks-section {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
+
   .tasks-section.open { max-height: 600px; }
+
   .tasks-inner { padding: 0 16px 16px; }
+
   .tasks-label {
     font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
     text-transform: uppercase; color: var(--muted);
     margin-bottom: 10px;
   }
+
+  /* ── TASK ITEM ── */
   .task-item {
     display: flex; align-items: flex-start; gap: 12px;
     padding: 12px 14px;
@@ -254,23 +331,30 @@
     transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
     cursor: pointer;
   }
+
   .task-item.done {
     background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
     border-color: #a5d6a7;
   }
+
   .task-item.locked-task {
     opacity: 0.4;
     cursor: not-allowed;
     pointer-events: none;
   }
+
   .task-item:active:not(.locked-task) { transform: scale(0.98); }
+
+  /* unlock flash animation */
   .task-item.just-unlocked {
     animation: unlock-flash 0.6s ease;
   }
+
   @keyframes unlock-flash {
     0%   { background: #fff9c4; border-color: var(--gold); transform: scale(1.02); }
     100% { background: #fafafa; border-color: #f0e0e8; transform: scale(1); }
   }
+
   .task-checkbox {
     width: 24px; height: 24px; flex-shrink: 0;
     border-radius: 8px;
@@ -280,43 +364,54 @@
     transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
     background: white;
   }
+
   .task-item.done .task-checkbox {
     background: linear-gradient(135deg, #66bb6a, #43a047);
     border-color: #43a047;
     animation: check-bounce 0.4s cubic-bezier(0.34,1.56,0.64,1);
   }
+
   @keyframes check-bounce {
     0%   { transform: scale(0.5); }
     70%  { transform: scale(1.2); }
     100% { transform: scale(1); }
   }
+
   .task-item.locked-task .task-checkbox {
     border-color: var(--locked);
     background: var(--locked);
   }
+
   .task-text {
     flex: 1; font-size: 14px; font-weight: 600;
     line-height: 1.5; color: var(--text);
     padding-top: 2px;
   }
+
   .task-item.done .task-text {
     color: #2e7d32;
     text-decoration: line-through;
     text-decoration-color: #a5d6a7;
   }
+
+  /* ── CONFETTI ── */
   .confetti-container {
     position: fixed; inset: 0; z-index: 999;
     pointer-events: none; overflow: hidden;
   }
+
   .confetti-piece {
     position: absolute; top: -20px;
     width: 10px; height: 10px;
     border-radius: 2px;
     animation: fall linear forwards;
   }
+
   @keyframes fall {
     to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
   }
+
+  /* ── TOAST ── */
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
     background: linear-gradient(135deg, var(--rose), var(--lilac-d));
@@ -329,11 +424,16 @@
     white-space: nowrap;
     max-width: 90vw; text-align: center;
   }
+
   .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── LOCKED OVERLAY ── */
   .locked-msg {
     text-align: center; padding: 10px 16px 16px;
     color: var(--muted); font-size: 13px; font-weight: 700;
   }
+
+  /* ── FOOTER ── */
   .footer {
     position: fixed; bottom: 0; left: 0; right: 0;
     text-align: center; padding: 10px;
@@ -341,6 +441,8 @@
     backdrop-filter: blur(10px);
     font-size: 11px; color: var(--muted); font-weight: 600;
   }
+
+  /* ── RESPONSIVE ── */
   @media (min-width: 500px) {
     .content { padding: 20px 20px 80px; }
   }
@@ -348,12 +450,17 @@
 </head>
 <body>
 
+<!-- ═══ HEADER ═══ -->
 <div class="header">
   <div class="header-top">
     <div class="app-title">
       ✨ My English<br><span>Journey</span>
     </div>
     <div class="sync-dot" id="syncDot" title="Live sync"></div>
+  </div>
+  <!-- Personalized message for Tom -->
+  <div class="personal-message">
+    ❤️ For Tom — I Love & Trust You ❤️
   </div>
   <div class="progress-wrap">
     <div class="progress-label">
@@ -366,11 +473,13 @@
   </div>
 </div>
 
+<!-- ═══ STREAK BANNER ═══ -->
 <div class="streak-banner" id="streakBanner">
   <span id="streakEmoji">🔥</span>
   <span id="streakText"></span>
 </div>
 
+<!-- ═══ MAIN CONTENT ═══ -->
 <div class="content" id="mainContent">
   <div class="loading-state">
     <div class="spinner"></div>
@@ -378,15 +487,21 @@
   </div>
 </div>
 
+<!-- ═══ TOAST ═══ -->
 <div class="toast" id="toast"></div>
+
+<!-- ═══ CONFETTI ═══ -->
 <div class="confetti-container" id="confettiContainer"></div>
+
+<!-- ═══ FOOTER ═══ -->
 <div class="footer">✦ Keep going! Every step counts 💪</div>
+
 
 <script>
 // ═══════════════════════════════════════════════════
-//  CONFIG — REPLACE WITH YOUR DEPLOYED WEB APP URL
+//  CONFIG — Your deployed Apps Script Web App URL
 // ═══════════════════════════════════════════════════
-var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEnMM0V_ngcJ1S14ssZDol8m79h40sMKt7u4b_REKhxZYTJwv4_QTOTyVeScFWVzGK/exec";
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMxCY9EVWXApWk27ZngGWqlDVp7YeXHcdi5j58vr0pbdwqahN9j6qlQ1OL7tQZ2xlp/exec";
 
 // ═══════════════════════════════════════════════════
 //  STATE
@@ -398,22 +513,33 @@ var state = {
   lastDataHash: ""
 };
 
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
 document.addEventListener("DOMContentLoaded", function() {
   fetchData(true);
   setInterval(function() { fetchData(false); }, 5000);
 });
 
+// ═══════════════════════════════════════════════════
+//  FETCH DATA
+// ═══════════════════════════════════════════════════
 function fetchData(isFirst) {
   var dot = document.getElementById("syncDot");
   dot.classList.add("syncing");
+
   var url = APPS_SCRIPT_URL + "?action=getData&t=" + Date.now();
+
   fetch(url)
     .then(function(r) { return r.json(); })
     .then(function(data) {
       dot.classList.remove("syncing");
+
+      // Hash to detect changes
       var hash = JSON.stringify(data);
       if (hash === state.lastDataHash && !isFirst) return;
       state.lastDataHash = hash;
+
       state.videos = data.videos || [];
       renderAll();
     })
@@ -421,12 +547,19 @@ function fetchData(isFirst) {
       dot.classList.remove("syncing");
       if (isFirst) {
         document.getElementById("mainContent").innerHTML =
-          '<div class="empty-state"><span class="empty-emoji">⚙️</span><div class="empty-title">Setup Required</div><div class="empty-sub">Please paste your Apps Script Web App URL in the HTML file and deploy properly.</div></div>';
+          '<div class="empty-state">' +
+          '<span class="empty-emoji">⚙️</span>' +
+          '<div class="empty-title">Setup Required</div>' +
+          '<div class="empty-sub">Please check your API connection or add lessons in the Google Sheet.</div>' +
+          '</div>';
       }
       console.error("Fetch error:", err);
     });
 }
 
+// ═══════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════
 function renderAll() {
   updateProgress();
   renderCards();
@@ -434,75 +567,147 @@ function renderAll() {
 }
 
 function updateProgress() {
-  var total = 0, done = 0;
-  state.videos.forEach(v => v.tasks.forEach(t => { total++; if (t.done) done++; }));
-  var pct = total === 0 ? 0 : Math.round((done / total) * 100);
+  var totalTasks = 0, doneTasks = 0;
+  state.videos.forEach(function(v) {
+    v.tasks.forEach(function(t) {
+      totalTasks++;
+      if (t.done) doneTasks++;
+    });
+  });
+
+  var pct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
   document.getElementById("progressFill").style.width = pct + "%";
-  document.getElementById("progressText").textContent = done + " of " + total + " tasks done";
+  document.getElementById("progressText").textContent =
+    doneTasks + " of " + totalTasks + " tasks done";
   document.getElementById("progressPct").textContent = pct + "%";
 }
 
 function renderCards() {
   var container = document.getElementById("mainContent");
-  if (!state.videos.length) {
-    container.innerHTML = '<div class="empty-state"><span class="empty-emoji">🎀</span><div class="empty-title">No lessons yet!</div><div class="empty-sub">Add your first YouTube video to the Google Sheet and your lesson will appear here ✨</div></div>';
+
+  if (state.videos.length === 0) {
+    container.innerHTML =
+      '<div class="empty-state">' +
+      '<span class="empty-emoji">🎀</span>' +
+      '<div class="empty-title">No lessons yet!</div>' +
+      '<div class="empty-sub">Add your first YouTube video to the Google Sheet and your lesson will appear here ✨</div>' +
+      '</div>';
     return;
   }
 
   var html = "";
-  state.videos.forEach((video, vi) => {
+
+  state.videos.forEach(function(video, vi) {
     var totalTasks = video.tasks.length;
-    var doneTasks = video.tasks.filter(t => t.done).length;
-    var allDone = doneTasks === totalTasks && totalTasks > 0;
+    var doneTasks  = video.tasks.filter(function(t) { return t.done; }).length;
+    var allDone    = doneTasks === totalTasks && totalTasks > 0;
+
+    // A card is locked if the PREVIOUS card is not fully complete
     var isLocked = vi > 0 && !isVideoComplete(state.videos[vi - 1]);
 
-    var statusLabel = isLocked ? "🔒 Locked" : (allDone ? "✅ Completed!" : "▶ In Progress");
-    var cardClass = "video-card" + (allDone ? " completed" : "") + (isLocked ? " locked" : "");
+    var statusLabel = isLocked ? "🔒 Locked"
+                    : allDone  ? "✅ Completed!"
+                                : "▶ In Progress";
+
+    var cardClass = "video-card" +
+      (allDone  ? " completed" : "") +
+      (isLocked ? " locked"    : "");
+
     var isOpen = state.openCardIndex === vi;
     var chevClass = "card-chevron" + (isOpen ? " open" : "");
 
+    // Mini dots
     var dotsHtml = "";
     for (var d = 0; d < totalTasks; d++) {
       dotsHtml += '<div class="mini-dot' + (video.tasks[d] && video.tasks[d].done ? " done" : "") + '"></div>';
     }
 
+    // Tasks HTML
     var tasksHtml = "";
-    video.tasks.forEach((task, ti) => {
+    video.tasks.forEach(function(task, ti) {
+      // Task is locked if any previous task in same video is not done
       var taskLocked = false;
-      for (var pt = 0; pt < ti; pt++) if (!video.tasks[pt].done) { taskLocked = true; break; }
+      for (var pt = 0; pt < ti; pt++) {
+        if (!video.tasks[pt].done) { taskLocked = true; break; }
+      }
       if (isLocked) taskLocked = true;
-      var taskClass = "task-item" + (task.done ? " done" : "") + (taskLocked && !task.done ? " locked-task" : "");
+
+      var taskClass = "task-item" +
+        (task.done       ? " done"        : "") +
+        (taskLocked && !task.done ? " locked-task" : "");
+
       var checkIcon = task.done ? "✓" : (taskLocked ? "🔒" : "");
-      tasksHtml += '<div class="' + taskClass + '" onclick="toggleTask(' + vi + ',' + ti + ')" id="task-' + vi + '-' + ti + '">' +
-        '<div class="task-checkbox">' + checkIcon + '</div><div class="task-text">' + escHtml(task.text) + '</div></div>';
+
+      tasksHtml +=
+        '<div class="' + taskClass + '" ' +
+             'onclick="toggleTask(' + vi + ',' + ti + ')" ' +
+             'id="task-' + vi + '-' + ti + '">' +
+          '<div class="task-checkbox">' + checkIcon + '</div>' +
+          '<div class="task-text">' + escHtml(task.text) + '</div>' +
+        '</div>';
     });
 
-    var watchBtn = (!isLocked && video.url) ? '<a class="watch-btn" href="' + escHtml(video.url) + '" target="_blank" rel="noopener">▶ Watch Video</a>' : "";
-    var lockedMsg = isLocked ? '<div class="locked-msg">🔒 Complete the previous lesson first!</div>' : "";
+    // Watch button (only if not locked)
+    var watchBtn = "";
+    if (!isLocked && video.url) {
+      watchBtn =
+        '<a class="watch-btn" href="' + escHtml(video.url) + '" target="_blank" rel="noopener">' +
+        '▶ Watch Video' +
+        '</a>';
+    }
 
-    html += '<div class="' + cardClass + '" id="card-' + vi + '">' +
-      '<div class="card-header" onclick="toggleCard(' + vi + ')">' +
-        '<div class="card-icon">' + (allDone ? "🌟" : (isLocked ? "🔒" : "🎬")) + '</div>' +
-        '<div class="card-info"><div class="card-status">' + statusLabel + '</div><div class="card-title">' + escHtml(video.title) + '</div>' +
-        '<div class="card-progress-mini"><div class="mini-dots">' + dotsHtml + '</div></div></div>' +
-        '<div class="' + chevClass + '">▾</div></div>' +
-      lockedMsg +
-      '<div class="tasks-section' + (isOpen ? ' open' : '') + '" id="tasks-' + vi + '">' +
-        '<div class="tasks-inner">' + watchBtn + '<div class="tasks-label">📋 Your Tasks</div>' + tasksHtml + '</div></div></div>';
+    // Locked message
+    var lockedMsg = isLocked
+      ? '<div class="locked-msg">🔒 Complete the previous lesson first!</div>'
+      : "";
+
+    html +=
+      '<div class="' + cardClass + '" id="card-' + vi + '">' +
+        '<div class="card-header" onclick="toggleCard(' + vi + ')">' +
+          '<div class="card-icon">' + (allDone ? "🌟" : isLocked ? "🔒" : "🎬") + '</div>' +
+          '<div class="card-info">' +
+            '<div class="card-status">' + statusLabel + '</div>' +
+            '<div class="card-title">' + escHtml(video.title) + '</div>' +
+            '<div class="card-progress-mini">' +
+              '<div class="mini-dots">' + dotsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="' + chevClass + '">▾</div>' +
+        '</div>' +
+
+        lockedMsg +
+
+        '<div class="tasks-section' + (isOpen ? ' open' : '') + '" id="tasks-' + vi + '">' +
+          '<div class="tasks-inner">' +
+            watchBtn +
+            '<div class="tasks-label">📋 Your Tasks</div>' +
+            tasksHtml +
+          '</div>' +
+        '</div>' +
+      '</div>';
   });
+
   container.innerHTML = html;
 }
 
+// ═══════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════
 function isVideoComplete(video) {
-  return video.tasks.length > 0 && video.tasks.every(t => t.done);
+  return video.tasks.length > 0 && video.tasks.every(function(t) { return t.done; });
 }
 
 function escHtml(str) {
-  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(str)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+// ═══════════════════════════════════════════════════
+//  TOGGLE CARD OPEN/CLOSE
+// ═══════════════════════════════════════════════════
 function toggleCard(vi) {
-  if (state.videos[vi] && isVideoLocked(vi)) return;
+  if (isVideoLocked(vi)) return;
   state.openCardIndex = state.openCardIndex === vi ? null : vi;
   renderCards();
 }
@@ -511,26 +716,36 @@ function isVideoLocked(vi) {
   return vi > 0 && !isVideoComplete(state.videos[vi - 1]);
 }
 
+// ═══════════════════════════════════════════════════
+//  TOGGLE TASK (check/uncheck)
+// ═══════════════════════════════════════════════════
 function toggleTask(vi, ti) {
   var video = state.videos[vi];
   if (isVideoLocked(vi)) return;
-  for (var i = 0; i < ti; i++) if (!video.tasks[i].done) return; // previous tasks must be done
+
+  // Task must be unlocked (all previous tasks done)
+  for (var i = 0; i < ti; i++) {
+    if (!video.tasks[i].done) return;
+  }
 
   var task = video.tasks[ti];
   var newDone = !task.done;
   task.done = newDone;
   renderAll();
 
-  // Sync to sheet
+  // Sync to Google Sheet
   syncTaskToSheet(video.rowIndex, ti, newDone);
 
-  // Unlock animation
+  // Animation and feedback
   var el = document.getElementById('task-' + vi + '-' + ti);
-  if (el) { el.classList.add('just-unlocked'); setTimeout(() => el.classList.remove('just-unlocked'), 600); }
+  if (el) {
+    el.classList.add('just-unlocked');
+    setTimeout(function() { el.classList.remove('just-unlocked'); }, 600);
+  }
 
   if (newDone) {
     showToast("🎉 Great job! Task completed!");
-    if (video.tasks.every(t => t.done)) {
+    if (isVideoComplete(video)) {
       showToast("🌟 Lesson complete! You're amazing!");
       launchConfetti();
     }
@@ -543,15 +758,22 @@ function syncTaskToSheet(rowIndex, taskIndex, isDone) {
     method: 'POST',
     mode: 'no-cors',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action: "setTaskDone", rowIndex: rowIndex, taskIndex: taskIndex, isDone: isDone })
-  }).catch(e => console.warn("Sync error", e));
+    body: JSON.stringify({
+      action: "setTaskDone",
+      rowIndex: rowIndex,
+      taskIndex: taskIndex,
+      isDone: isDone
+    })
+  }).catch(function(e) {
+    console.warn("Sync error (non-blocking):", e);
+  });
 }
 
 function showToast(msg) {
   var toast = document.getElementById("toast");
   toast.textContent = msg;
   toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2500);
+  setTimeout(function() { toast.classList.remove("show"); }, 2500);
 }
 
 function launchConfetti() {
@@ -560,10 +782,10 @@ function launchConfetti() {
     var piece = document.createElement("div");
     piece.className = "confetti-piece";
     piece.style.left = Math.random() * 100 + "%";
-    piece.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
-    piece.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    piece.style.background = 'hsl(' + Math.random() * 360 + ', 80%, 60%)';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
     container.appendChild(piece);
-    setTimeout(() => piece.remove(), 4000);
+    setTimeout(function() { piece.remove(); }, 4000);
   }
 }
 
@@ -571,7 +793,11 @@ function updateStreak() {
   var banner = document.getElementById("streakBanner");
   var text = document.getElementById("streakText");
   var emoji = document.getElementById("streakEmoji");
-  var doneToday = state.videos.some(v => v.tasks.some(t => t.done));
+
+  var doneToday = state.videos.some(function(v) {
+    return v.tasks.some(function(t) { return t.done; });
+  });
+
   if (doneToday) {
     state.consecutiveDone++;
     banner.classList.add("show");
